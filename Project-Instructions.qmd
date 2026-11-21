@@ -36,7 +36,10 @@ Choose **one statistical method**, implement its main algorithm, test it, and ex
 |                    |      |                    |                           | Optimization: Effects of Mutation on        |
 |                    |      |                    |                           | Convergence                                 |
 +--------------------+------+--------------------+---------------------------+---------------------------------------------+
-|                    | 4    | 5                  | Shaswat Bhushan Jangam    | TBA                                         |
+|                    | 4    | 5                  | Shaswat Bhushan Jangam    | Variance Reduction Using Control Variates:  |
+|                    |      |                    |                           | How Does Correlation Affect Monte Carlo     |
+|                    |      |                    |                           | Accuracy? A Comparison with Antithetic      |
+|                    |      |                    |                           | Variables and Importance Sampling           |
 |                    |      |                    +---------------------------+                                             |
 |                    |      |                    | Prakash Karki             |                                             |
 |                    |      |                    +---------------------------+                                             |

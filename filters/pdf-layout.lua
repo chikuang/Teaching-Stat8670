@@ -44,3 +44,41 @@ function CodeBlock(block)
   return pandoc.RawBlock("latex", latex:sub(1, first - 1) ..
     table.concat(chunks, "\n") .. "\n" .. latex:sub(finish))
 end
+
+-- A single PDF row per group lets the tallest cell determine its height.
+-- Separate member rows remain in HTML, with merged tracking and topic cells.
+function Div(div)
+  if not quarto.doc.is_format("pdf") or
+      not div.classes:includes("presentation-tracker") then return nil end
+  return div:walk({Table = function(tbl)
+    if #tbl.colspecs ~= 5 then return nil end
+    -- Keep the narrow tracking-column heading distinct from Group.
+    tbl.head.rows[1].cells[3].contents = {
+      pandoc.Plain({pandoc.Str("Presentation"), pandoc.LineBreak(), pandoc.Str("order")})
+    }
+    for _, body in ipairs(tbl.bodies) do
+      local rows = pandoc.List()
+      local i = 1
+      while i <= #body.body do
+        local row = body.body[i]
+        local span = row.cells[1].row_span
+        if span > 1 then
+          local members = pandoc.Inlines({})
+          for j = 0, span - 1 do
+            if j > 0 then members:insert(pandoc.LineBreak()) end
+            local cell = j == 0 and row.cells[4] or body.body[i + j].cells[1]
+            for _, block in ipairs(cell.contents) do
+              members:extend(block.content)
+            end
+          end
+          row.cells[4].contents = {pandoc.Plain(members)}
+          for _, cell in ipairs(row.cells) do cell.row_span = 1 end
+        end
+        rows:insert(row)
+        i = i + span
+      end
+      body.body = rows
+    end
+    return tbl
+  end})
+end
