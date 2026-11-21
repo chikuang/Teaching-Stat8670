@@ -50,8 +50,9 @@ Choose **one statistical method**, implement its main algorithm, test it, and ex
 |                    |      |                    +---------------------------+                                             |
 |                    |      |                    | Zhe Zhong                 |                                             |
 +--------------------+------+--------------------+---------------------------+---------------------------------------------+
-|                    | 6    | 4                  | Yasmeen Babagana          | A Regression Package That Shrinks           |
-|                    |      |                    |                           | Coefficients Using a Penalty.               |
+|                    | 6    | 4                  | Yasmeen Babagana          | The Cost of Adaptation: Model Updating,     |
+|                    |      |                    |                           | Validation, and Prediction Risk Under       |
+|                    |      |                    |                           | Distribution Shift                          |
 |                    |      |                    +---------------------------+                                             |
 |                    |      |                    | Silas Bambil              |                                             |
 |                    |      |                    +---------------------------+                                             |
