@@ -46,4 +46,4 @@ Use **The R Journal** as the writing model for the 8-10 page report: introduce t
 - **Gradient descent:** how does step size affect convergence when fitting a regression?
 - **Monte Carlo integration:** how do more random draws improve accuracy?
 
-**Due on December 13, 2026:** report and package. Presentation date, time, and time limit: **TBA**. All members contribute and present. No slides or other presentation files need to be submitted.
+**Due on December 13, 2026:** report and package. Each group has **12 minutes for the presentation + 3 minutes for Q&A**. Groups 1 and 2 will present on **Monday, November 30**. On **Wednesday, December 2**, we will take our class photo first, then continue with presentations. All members contribute and present. **Submit your presentation slides to iCollege before your presentation.**

@@ -1,9 +1,9 @@
 # Presentation {.unnumbered}
 
 **STAT 8670 | Fall 2026**  
-**Presentation date and time:** TBA  
-**Format:** In-class oral presentation; no file submission  
-**Time limit:** TBA, after groups are finalized  
+**Presentation dates:** November 30 and December 2, during class  
+**Format:** In-class oral presentation; submit slides to iCollege before your presentation  
+**Time limit:** 12 minutes for the presentation + 3 minutes for Q&A (15 minutes total per group)  
 **Total:** 10 points (10% of the course grade)  
 **Group size:** 1-3 students
 
@@ -22,15 +22,15 @@ Organize the presentation around this sequence:
 
 ::: {.callout-note title="Group participation"}
 
-For groups of 2 or 3, **every member must speak** and explain a substantive part of the work. Plan the transitions and rehearse together within the announced time limit. Every member should understand the central method and results and be prepared to answer questions. Individual projects follow the same content requirements and rubric.
+For groups of 2 or 3, **every member must speak** and explain a substantive part of the work. Plan the transitions and rehearse together within the 12-minute presentation limit. Every member should understand the central method and results and be prepared to answer questions. Individual projects follow the same content requirements and rubric.
 
 :::
 
 ## Oral presentation format
 
-Begin by introducing the project and all group members. Explain the work at a level classmates who have taken STAT 8670 can follow, and leave time for questions within the announced time limit.
+Begin by introducing the project and all group members. Explain the work at a level classmates who have taken STAT 8670 can follow, and keep the presentation within 12 minutes. A separate 3-minute Q&A follows.
 
-**Slides are optional. No slides or other presentation files need to be submitted.** The assessment is based on your oral explanation and discussion.
+**Submit your presentation slides to iCollege before your presentation.** The assessment is based on your oral explanation and discussion.
 
 ## Presentation grading [10]
 
@@ -41,7 +41,7 @@ The presentation is assessed as **clarity and delivery [4]**, **organization and
 | Criterion | Full-credit evidence | Points |
 |:---|:---|---:|
 | S1. Clear explanation | The problem, method, and main finding are explained accurately at a level classmates can follow. | 2 |
-| S2. Delivery and participation | Delivery is audible, well-paced, and within the announced time limit; every member explains a substantive part. | 1 |
+| S2. Delivery and participation | Delivery is audible, well-paced, and within 12 minutes; every member explains a substantive part. | 1 |
 | S3. Understanding and questions | The group demonstrates understanding and responds to questions with accurate reasoning. | 1 |
 | S4. Organization | The talk progresses logically from motivation to method, implementation, results, and conclusion. | 1 |
 | S5. Accessible language | Key terms are defined, and explanations connect the statistical ideas to the project question. | 1 |
@@ -53,11 +53,11 @@ The presentation is assessed as **clarity and delivery [4]**, **organization and
 
 :::
 
-Partial credit is available in **0.5-point increments** for partially demonstrated criteria. Missing or substantially incorrect evidence receives zero for the relevant criterion. A missing presentation receives **0/10**. Slides are not required to earn full credit. The report and package are graded separately.
+Partial credit is available in **0.5-point increments** for partially demonstrated criteria. Missing or substantially incorrect evidence receives zero for the relevant criterion. A missing presentation receives **0/10**. The report and package are graded separately.
 
 ::: {.callout-note title="Presentation arrangements"}
 
-Present in class on the announced date. Presentation order, date, time, and duration are **TBA** and will be announced after groups are finalized.
+Groups 1 and 2 present on **Monday, November 30**. On **Wednesday, December 2**, we will take the class photo first, then continue with presentations. See iCollege for the group list and order.
 
 :::
 
