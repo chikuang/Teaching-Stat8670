@@ -1,4 +1,5 @@
 ---
+show-assignment5-solutions: true
 pagetitle: Assignment 5
 ---
 
@@ -33,6 +34,16 @@ Use **Quarto** or **R Markdown**. Upload your **PDF and matching source** to **A
 
 :::
 
+:::: {.content-visible when-meta="show-assignment5-solutions" when-format="html"}
+
+::: {.callout-important title="Solutions"}
+
+Solutions are provided below each part. Expand a **Solution** to see the answer and explanation. Solutions are also included in the [course PDF](https://chikuang.github.io/teaching/2026F_stat8670/STAT-8670-Computational-Methods-in-Statistics.pdf). Equivalent correct explanations and small rounding differences receive credit.
+
+:::
+
+::::
+
 {{< pagebreak >}}
 
 ## Question 1: Cross-Validation [6]
@@ -48,6 +59,16 @@ A polynomial regression uses least squares. CV compares degrees 1, 2, and 3. Whi
 **C.** The polynomial degree.  
 **D.** The number of held-out predictions stored in a vector.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1a .callout-tip collapse="true" title="Solution 1(a)"}
+
+**C [1].** The polynomial degree controls model complexity and is selected by CV; coefficients are fitted separately within each candidate model.
+
+:::
+
+::::
+
 ### (b) Feature selection [1]
 
 A procedure selects predictors using their associations with the outcome. It then fits a regression. How should CV evaluate this **whole procedure**?
@@ -57,6 +78,16 @@ A procedure selects predictors using their associations with the outcome. It the
 **C.** Select predictors using the final test outcomes.  
 **D.** Select predictors using each validation fold's outcomes.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1b .callout-tip collapse="true" title="Solution 1(b)"}
+
+**B [1].** Predictor selection is part of the fitting procedure and must be repeated using only the training observations in each fold.
+
+:::
+
+::::
+
 ### (c) Predicting new people [1]
 
 Each patient has four visits. We want to predict outcomes for **new patients**. How should the folds be formed?
@@ -65,6 +96,16 @@ Each patient has four visits. We want to predict outcomes for **new patients**. 
 **B.** Use each patient's first visit for validation and their other visits for training.  
 **C.** Use patient ID as a predictor. Then split visits randomly.  
 **D.** Assign patients to folds. Keep each patient's visits together.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1c .callout-tip collapse="true" title="Solution 1(c)"}
+
+**D [1].** Keeping each patient's visits together prevents the same person's information appearing in both training and validation when the target is a new patient.
+
+:::
+
+::::
 
 {{< pagebreak >}}
 
@@ -77,6 +118,16 @@ We want to forecast next month's demand using past monthly records. Which valida
 **C.** Train on later months and validate on earlier months.  
 **D.** Fit to every month and report the training error.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1d .callout-tip collapse="true" title="Solution 1(d)"}
+
+**B [1].** Training on the past and validating on the future matches the forecasting task and avoids using future information.
+
+:::
+
+::::
+
 ### (e) Leave-one-out CV [1]
 
 Use a fixed dataset and a deterministic fitting procedure. Which statement about LOOCV is correct?
@@ -86,6 +137,16 @@ Use a fixed dataset and a deterministic fitting procedure. Which statement about
 **C.** It needs no random fold assignment. Collecting a new dataset can change its score.  
 **D.** It is guaranteed to have lower variability than 5-fold CV.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1e .callout-tip collapse="true" title="Solution 1(e)"}
+
+**C [1].** Every observation is held out once, with no random fold assignment. The score can still vary across newly collected datasets.
+
+:::
+
+::::
+
 ### (f) Reusing the test set [1]
 
 An analyst checks the final test error. They then change the polynomial degree to get the lowest error on that same test set. What has happened?
@@ -94,6 +155,16 @@ An analyst checks the final test error. They then change the polynomial degree t
 **B.** The test set is still untouched because it was not used to fit coefficients.  
 **C.** CV automatically adjusts for this extra model selection.  
 **D.** A final refit on the development data removes any bias in the selected test score.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-1f .callout-tip collapse="true" title="Solution 1(f)"}
+
+**A [1].** Choosing a degree using the test outcomes turns the test set into a tuning set.
+
+:::
+
+::::
 
 {{< pagebreak >}}
 
@@ -110,6 +181,16 @@ Each of 20 patients has a baseline and a follow-up measurement. We want to boots
 **C.** Sample 20 patient IDs with replacement. Keep both measurements from each selected patient.  
 **D.** Draw 20 baseline measurements and keep the follow-up column in its original order.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2a .callout-tip collapse="true" title="Solution 2(a)"}
+
+**C [1].** Resample independent patient rows with replacement, preserving the pairing within every selected row.
+
+:::
+
+::::
+
 ### (b) What does the histogram describe? [1]
 
 Compute one correlation from each of 5,000 bootstrap samples. What does a histogram of these correlations describe?
@@ -119,6 +200,16 @@ Compute one correlation from each of 5,000 bootstrap samples. What does a histog
 **C.** The distribution of 5,000 newly recruited patients.  
 **D.** The exact sampling distribution under the unknown population, without approximation.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2b .callout-tip collapse="true" title="Solution 2(b)"}
+
+**A [1].** The histogram describes the statistic's conditional resampling distribution, used as an approximation to its sampling distribution.
+
+:::
+
+::::
+
 ### (c) The sign of estimated bias [1]
 
 The observed estimate is $\hat\theta=0.60$, and the bootstrap estimates average 0.57. What are the bootstrap bias estimate and the corresponding bias-corrected estimate?
@@ -127,6 +218,16 @@ The observed estimate is $\hat\theta=0.60$, and the bootstrap estimates average 
 **B.** Bias $=-0.03$; corrected estimate $=0.63$.  
 **C.** Bias $=-0.03$; corrected estimate $=0.57$.  
 **D.** Bias $=0.57$; corrected estimate $=0.03$.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2c .callout-tip collapse="true" title="Solution 2(c)"}
+
+**B [1].** The estimated bias is $0.57-0.60=-0.03$, and the corrected estimate is $0.60-(-0.03)=0.63$.
+
+:::
+
+::::
 
 {{< pagebreak >}}
 
@@ -139,6 +240,16 @@ Consider a nominal 95% bootstrap confidence procedure for a population correlati
 **C.** Across repeated original samples, about 95% of the intervals contain the fixed population correlation.  
 **D.** For the one computed interval, the fixed parameter has probability 0.95 of lying inside it.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2d .callout-tip collapse="true" title="Solution 2(d)"}
+
+**C [1].** The 95% coverage concerns the long-run proportion of intervals that contain the fixed population parameter.
+
+:::
+
+::::
+
 ### (e) More resamples [1]
 
 For the same dataset, increase $B$ from 2,000 to 8,000. The bootstrap draws are independent. Which statement is correct?
@@ -148,6 +259,16 @@ For the same dataset, increase $B$ from 2,000 to 8,000. The bootstrap draws are 
 **C.** The dataset now contains four times as many independent observations.  
 **D.** Selection bias in the original sample is removed.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2e .callout-tip collapse="true" title="Solution 2(e)"}
+
+**A [1].** Monte Carlo SE is proportional to $B^{-1/2}$, so multiplying $B$ by four halves it. The original dataset and its sample size do not change.
+
+:::
+
+::::
+
 ### (f) Jackknife versus LOOCV [1]
 
 Both jackknife and LOOCV omit one observation at a time. What is the usual goal of each method?
@@ -156,6 +277,16 @@ Both jackknife and LOOCV omit one observation at a time. What is the usual goal 
 **B.** Jackknife predicts the omitted outcome; LOOCV estimates bias from parameter replicates.  
 **C.** Jackknife requires random fold assignments, whereas LOOCV samples with replacement.  
 **D.** Jackknife uses parameter estimates to estimate SE and bias. LOOCV averages held-out losses to assess prediction.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-2f .callout-tip collapse="true" title="Solution 2(f)"}
+
+**D [1].** Jackknife replicate estimates assess estimator SE and bias; LOOCV predictions assess held-out prediction loss.
+
+:::
+
+::::
 
 {{< pagebreak >}}
 
@@ -175,9 +306,31 @@ Each MSE averages squared prediction errors **within that fold**. Treat the valu
 
 Calculate the overall CV MSE for **A** and **B** (**1 point each**). Give each held-out observation equal weight. Show your weights or your total squared-error calculation.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-3a .callout-tip collapse="true" title="Solution 3(a)"}
+
+Give each of the 11 held-out observations equal weight:
+$$\widehat{\mathrm{MSE}}_A=\frac{4(1)+4(1)+3(9)}{11}=\frac{35}{11}=3.182\quad\textbf{[1]},$$
+$$\widehat{\mathrm{MSE}}_B=\frac{4(4)+4(4)+3(2)}{11}=\frac{38}{11}=3.455\quad\textbf{[1]}.$$
+
+:::
+
+::::
+
 ### (b) Model comparison [2]
 
 Which procedure should CV select **[1]**? Why is an unweighted average of the three fold MSEs inappropriate here **[1]**? Explain in one or two sentences.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-3b .callout-tip collapse="true" title="Solution 3(b)"}
+
+Choose **A [1]**, which has lower overall CV MSE. The folds have unequal sizes, so weighting each fold equally would give observations in the smaller fold more weight than observations in the larger folds **[1]**.
+
+:::
+
+::::
 
 ### (c) Final assessment [2]
 
@@ -191,6 +344,17 @@ Refit the selected procedure on **all 11 development observations**. Its predict
 | 4 | 4 | 4 |
 
 Calculate the test MSE **[1]**. Give one reason why it may differ from the selected procedure's CV MSE **[1]**. See [Section 6.5: Select, Refit, and Test](https://chikuang.github.io/teaching/2026F_stat8670/06-cross-validation.html#sec-cv-select).
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-3c .callout-tip collapse="true" title="Solution 3(c)"}
+
+$$\mathrm{MSE}_{\mathrm{test}}=\frac{(1-1)^2+(2-1)^2+(3-5)^2+(4-4)^2}{4}=1.250\quad\textbf{[1]}.$$
+The test sample differs from the CV observations, so sampling variability can change the score. Also, the final model uses all 11 development observations, whereas each CV fit uses fewer observations. Either reason earns **[1]**.
+
+:::
+
+::::
 
 {{< pagebreak >}}
 
@@ -216,17 +380,59 @@ The raw jackknife SD uses denominator $n-1$, as R's `sd()` does. The bootstrap S
 
 Calculate the jackknife SE **[1]** and jackknife bias estimate **[1]**. Show both calculations.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-4a .callout-tip collapse="true" title="Solution 4(a)"}
+
+Because the raw jackknife SD uses denominator $n-1$,
+$$\widehat{\mathrm{SE}}_{\mathrm{jack}}=\frac{n-1}{\sqrt n}s_{\mathrm{jack}}=\frac{9}{\sqrt{10}}(0.04992)=0.142\quad\textbf{[1]}.$$
+$$\widehat{\operatorname{bias}}_{\mathrm{jack}}=(n-1)(\bar\theta_{(-\cdot)}-\hat\theta)=9(0.72483-0.72287)=0.01764\approx0.018\quad\textbf{[1]}.$$
+
+:::
+
+::::
+
 ### (b) Bias correction [2]
 
 Calculate the jackknife bias-corrected estimate, $\hat\theta-\widehat{\operatorname{bias}}_{\mathrm{jack}}$ **[1]**. Does bias correction always reduce mean squared error? Explain in one sentence **[1]**.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-4b .callout-tip collapse="true" title="Solution 4(b)"}
+
+The corrected estimate is $0.72287-0.01764=0.70523\approx\mathbf{0.705}$ **[1]**. Bias correction need not reduce MSE: it may increase variance enough to offset a reduction in squared bias, since $\mathrm{MSE}=\operatorname{Var}+\operatorname{Bias}^2$ **[1]**.
+
+:::
+
+::::
 
 ### (c) Bootstrap SE and bias [2]
 
 Report the bootstrap SE **[1]** and calculate the bootstrap bias estimate **[1]**.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-4c .callout-tip collapse="true" title="Solution 4(c)"}
+
+The bootstrap SE is the replicate SD, $0.14941\approx\mathbf{0.149}$ **[1]**. Do not divide it by $\sqrt B$; that would describe Monte Carlo error of the bootstrap mean. The estimated bias is $0.72744-0.72287=0.00457\approx\mathbf{0.005}$ **[1]**.
+
+:::
+
+::::
+
 ### (d) Percentile interval [2]
 
 Report the nominal 95% bootstrap percentile interval (**1 point for both endpoints**). The interval concerns the **population correlation**. Explain why it does not predict a new unit's measurement **[1]**. Use one sentence.
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-4d .callout-tip collapse="true" title="Solution 4(d)"}
+
+The percentile interval is **$(0.364,\ 0.925)$ [1 for both endpoints]**. It quantifies uncertainty about the population correlation, a parameter, rather than the variation in a new individual's measurements **[1]**.
+
+:::
+
+::::
 
 {{< pagebreak >}}
 
@@ -254,8 +460,40 @@ cv_mse <- mean(dat$y - pred)^2
 
 Identify one error. Explain why it gives an incorrect CV MSE **[1]**. Write corrected R line(s) and state where they belong **[1]**.
 
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-5a .callout-tip collapse="true" title="Solution 5(a)"}
+
+The model is fitted to all observations, including each held-out fold; its predictions therefore leak validation outcomes and do not measure out-of-sample CV error **[1]**. Remove the fit before the loop, and fit inside the loop immediately after defining `held_out` **[1]**:
+
+```r
+fit <- lm(y ~ x, data = dat[!held_out, ])
+```
+
+The two errors may be listed in either order.
+
+:::
+
+::::
+
 ### (b) Second error [2]
 
 Identify a second error. Explain the problem **[1]**. Write corrected R line(s) and state where they belong **[1]**.
 
 List the errors in either order. Code fragments are enough. **No code execution or numerical CV score is required.** See [Section 6.3: How K-Fold CV Works](https://chikuang.github.io/teaching/2026F_stat8670/06-cross-validation.html#sec-cv-kfold).
+
+:::: {.content-visible when-meta="show-assignment5-solutions"}
+
+::: {#a5-solution-5b .callout-tip collapse="true" title="Solution 5(b)"}
+
+Squaring the mean error allows positive and negative errors to cancel and is not the mean squared error **[1]**. Replace the last line, after the loop, with **[1]**:
+
+```r
+cv_mse <- mean((dat$y - pred)^2)
+```
+
+
+:::
+
+::::
+
